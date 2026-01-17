@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope of Work Generator | Software Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #3498db;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #6c7b7d;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .content {
+            flex: 2;
+            min-width: 600px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3498db;
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .platform-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .platform-type {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .platform-type:hover {
+            border-color: #3498db;
+            background-color: #f8fafc;
+        }
+        
+        .platform-type.selected {
+            border-color: #3498db;
+            background-color: #e3f2fd;
+        }
+        
+        .platform-type i {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .feature-controls button {
+            padding: 5px 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .feature-controls button:hover {
+            background-color: #e9ecef;
+        }
+        
+        .priority {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .priority-high {
+            background-color: #fee;
+            color: #c0392b;
+        }
+        
+        .priority-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .priority-low {
+            background-color: #e8f5e8;
+            color: #27ae60;
+        }
+        
+        .milestone {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .milestone-info {
+            flex-grow: 1;
+        }
+        
+        .milestone-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .milestone-dates {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #3498db;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #3498db;
+        }
+        
+        .preview-section {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .preview-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .preview-section p {
+            margin-bottom: 10px;
+        }
+        
+        .preview-section ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar, .content {
+                min-width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-contract"></i>
+                    <div>
+                        <h1>Software Platform Scope of Work Generator</h1>
+                        <p class="tagline">Create comprehensive SOW documents for accurate developer estimates</p>
+                    </div>
+                </div>
+                <button class="btn" id="generateBtn">
+                    <i class="fas fa-download"></i> Generate SOW Document
+                </button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="card">
+                    <h2><i class="fas fa-info-circle"></i> Project Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="projectName">Project Name</label>
+                        <input type="text" id="projectName" value="Enterprise Resource Planning Platform" placeholder="Enter project name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientName">Client Name</label>
+                        <input type="text" id="clientName" value="TechCorp Solutions Inc." placeholder="Enter client name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="projectManager">Project Manager</label>
+                        <input type="text" id="projectManager" value="Alex Johnson" placeholder="Enter project manager name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="projectDescription">Project Description</label>
+                        <textarea id="projectDescription">A comprehensive ERP platform to integrate all business processes including inventory management, HR, accounting, CRM, and supply chain operations. The platform should provide real-time analytics and reporting capabilities.</textarea>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-cogs"></i> Platform Type</h2>
+                    <p>Select the primary platform type for your project:</p>
+                    
+                    <div class="platform-type-selector">
+                        <div class="platform-type selected" data-type="web">
+                            <i class="fas fa-globe"></i>
+                            <div>Web Platform</div>
+                        </div>
+                        <div class="platform-type" data-type="mobile">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>Mobile App</div>
+                        </div>
+                        <div class="platform-type" data-type="desktop">
+                            <i class="fas fa-desktop"></i>
+                            <div>Desktop Software</div>
+                        </div>
+                        <div class="platform-type" data-type="hybrid">
+                            <i class="fas fa-sync-alt"></i>
+                            <div>Hybrid Solution</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="techStack">Technology Stack</label>
+                        <select id="techStack">
+                            <option>MERN Stack (MongoDB, Express, React, Node.js)</option>
+                            <option>LAMP Stack (Linux, Apache, MySQL, PHP)</option>
+                            <option>.NET Stack (C#, SQL Server, ASP.NET)</option>
+                            <option>Python Django with PostgreSQL</option>
+                            <option>Java Spring Boot with Oracle</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-users"></i> Team & Budget</h2>
+                    
+                    <div class="form-group">
+                        <label for="teamSize">Development Team Size</label>
+                        <input type="number" id="teamSize" value="8" min="1" max="50">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budgetRange">Budget Range ($)</label>
+                        <select id="budgetRange">
+                            <option>$50,000 - $100,000</option>
+                            <option selected>$100,000 - $250,000</option>
+                            <option>$250,000 - $500,000</option>
+                            <option>$500,000 - $1,000,000</option>
+                            <option>$1,000,000+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeline">Project Timeline (months)</label>
+                        <input type="number" id="timeline" value="9" min="1" max="36">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="card">
+                    <h2><i class="fas fa-list-check"></i> Key Features & Requirements</h2>
+                    <p>Define the features and functional requirements for your platform:</p>
+                    
+                    <div class="form-group">
+                        <label for="newFeature">Add New Feature</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="newFeature" placeholder="Enter feature name">
+                            <select id="featurePriority" style="width: auto;">
+                                <option value="low">Low Priority</option>
+                                <option value="medium">Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                            <button class="btn" id="addFeatureBtn" style="padding: 12px 15px;">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <ul class="feature-list" id="featureList">
+                        <li>
+                            <span>User authentication & role-based access control</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-high">High</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>Dashboard with customizable widgets and analytics</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-high">High</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>Inventory management with barcode scanning</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-high">High</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>CRM with customer profiles and interaction tracking</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-medium">Medium</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>Accounting module with invoicing and reporting</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-medium">Medium</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>HR module with employee onboarding and payroll</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-medium">Medium</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>Reporting engine with customizable templates</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-low">Low</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>Mobile app for field employees</span>
+                            <div class="feature-controls">
+                                <span class="priority priority-low">Low</span>
+                                <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                                <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-road"></i> Project Milestones</h2>
+                    <p>Define key milestones and deliverables for the project:</p>
+                    
+                    <div id="milestonesList">
+                        <div class="milestone">
+                            <div class="milestone-info">
+                                <div class="milestone-title">Project Kickoff & Requirements Finalization</div>
+                                <div class="milestone-dates">Week 1-2: Project planning, team alignment, final SOW sign-off</div>
+                            </div>
+                        </div>
+                        
+                        <div class="milestone">
+                            <div class="milestone-info">
+                                <div class="milestone-title">UI/UX Design & Prototype</div>
+                                <div class="milestone-dates">Week 3-6: Wireframes, user flows, design system, interactive prototype</div>
+                            </div>
+                        </div>
+                        
+                        <div class="milestone">
+                            <div class="milestone-info">
+                                <div class="milestone-title">Core Module Development</div>
+                                <div class="milestone-dates">Week 7-18: Authentication, dashboard, inventory & CRM modules</div>
+                            </div>
+                        </div>
+                        
+                        <div class="milestone">
+                            <div class="milestone-info">
+                                <div class="milestone-title">Additional Modules & Integration</div>
+                                <div class="milestone-dates">Week 19-28: Accounting, HR modules, API integrations, reporting</div>
+                            </div>
+                        </div>
+                        
+                        <div class="milestone">
+                            <div class="milestone-info">
+                                <div class="milestone-title">Testing, QA & Deployment</div>
+                                <div class="milestone-dates">Week 29-36: System testing, user acceptance testing, production deployment</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="newMilestone">Add New Milestone</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="newMilestone" placeholder="Enter milestone title" style="flex-grow: 1;">
+                            <button class="btn" id="addMilestoneBtn" style="padding: 12px 15px;">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-file-alt"></i> Scope of Work Preview</h2>
+                    <p>Preview of the generated document based on your inputs:</p>
+                    
+                    <div class="preview-section" id="sowPreview">
+                        <h3>Scope of Work: <span id="previewProjectName">Enterprise Resource Planning Platform</span></h3>
+                        <p><strong>Client:</strong> <span id="previewClientName">TechCorp Solutions Inc.</span></p>
+                        <p><strong>Project Manager:</strong> <span id="previewManager">Alex Johnson</span></p>
+                        <p><strong>Platform Type:</strong> <span id="previewPlatformType">Web Platform</span></p>
+                        <p><strong>Technology Stack:</strong> <span id="previewTechStack">MERN Stack (MongoDB, Express, React, Node.js)</span></p>
+                        <p><strong>Timeline:</strong> <span id="previewTimeline">9 months</span></p>
+                        <p><strong>Team Size:</strong> <span id="previewTeamSize">8 developers</span></p>
+                        <p><strong>Budget Range:</strong> <span id="previewBudget">$100,000 - $250,000</span></p>
+                        
+                        <h3>Project Description</h3>
+                        <p id="previewDescription">A comprehensive ERP platform to integrate all business processes including inventory management, HR, accounting, CRM, and supply chain operations. The platform should provide real-time analytics and reporting capabilities.</p>
+                        
+                        <h3>Key Features & Requirements</h3>
+                        <ul id="previewFeatures">
+                            <li>User authentication & role-based access control (High Priority)</li>
+                            <li>Dashboard with customizable widgets and analytics (High Priority)</li>
+                            <li>Inventory management with barcode scanning (High Priority)</li>
+                            <li>CRM with customer profiles and interaction tracking (Medium Priority)</li>
+                            <li>Accounting module with invoicing and reporting (Medium Priority)</li>
+                            <li>HR module with employee onboarding and payroll (Medium Priority)</li>
+                            <li>Reporting engine with customizable templates (Low Priority)</li>
+                            <li>Mobile app for field employees (Low Priority)</li>
+                        </ul>
+                        
+                        <h3>Project Milestones</h3>
+                        <ol id="previewMilestones">
+                            <li>Project Kickoff & Requirements Finalization (Week 1-2)</li>
+                            <li>UI/UX Design & Prototype (Week 3-6)</li>
+                            <li>Core Module Development (Week 7-18)</li>
+                            <li>Additional Modules & Integration (Week 19-28)</li>
+                            <li>Testing, QA & Deployment (Week 29-36)</li>
+                        </ol>
+                        
+                        <h3>Success Metrics</h3>
+                        <ul>
+                            <li>Platform performance: 99.5% uptime</li>
+                            <li>User satisfaction score: ≥ 4.5/5</li>
+                            <li>All critical bugs resolved within 48 hours</li>
+                            <li>On-time delivery of all milestones</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="saveDraftBtn">
+                            <i class="fas fa-save"></i> Save as Draft
+                        </button>
+                        <button class="btn" id="previewBtn">
+                            <i class="fas fa-eye"></i> Refresh Preview
+                        </button>
+                        <button class="btn" id="exportBtn">
+                            <i class="fas fa-file-pdf"></i> Export as PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Software Platform Scope of Work Generator &copy; 2023 | This tool helps create comprehensive SOW documents for presenting to developers</p>
+            <p>Note: This is a demonstration tool with dummy data. Actual project scopes may require more detailed specifications.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const platformTypes = document.querySelectorAll('.platform-type');
+        const generateBtn = document.getElementById('generateBtn');
+        const addFeatureBtn = document.getElementById('addFeatureBtn');
+        const addMilestoneBtn = document.getElementById('addMilestoneBtn');
+        const featureList = document.getElementById('featureList');
+        const milestonesList = document.getElementById('milestonesList');
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        const previewBtn = document.getElementById('previewBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        
+        // Platform Type Selection
+        platformTypes.forEach(type => {
+            type.addEventListener('click', () => {
+                platformTypes.forEach(t => t.classList.remove('selected'));
+                type.classList.add('selected');
+                updatePreview();
+            });
+        });
+        
+        // Add Feature Functionality
+        addFeatureBtn.addEventListener('click', () => {
+            const newFeatureInput = document.getElementById('newFeature');
+            const prioritySelect = document.getElementById('featurePriority');
+            
+            if (newFeatureInput.value.trim() === '') {
+                alert('Please enter a feature name');
+                return;
+            }
+            
+            const featureItem = document.createElement('li');
+            const priorityClass = `priority-${prioritySelect.value}`;
+            const priorityText = prioritySelect.value.charAt(0).toUpperCase() + prioritySelect.value.slice(1);
+            
+            featureItem.innerHTML = `
+                <span>${newFeatureInput.value}</span>
+                <div class="feature-controls">
+                    <span class="priority ${priorityClass}">${priorityText}</span>
+                    <button class="edit-feature"><i class="fas fa-edit"></i></button>
+                    <button class="delete-feature"><i class="fas fa-trash"></i></button>
+                </div>
+            `;
+            
+            featureList.appendChild(featureItem);
+            newFeatureInput.value = '';
+            
+            // Add event listeners to new buttons
+            featureItem.querySelector('.edit-feature').addEventListener('click', () => {
+                editFeature(featureItem);
+            });
+            
+            featureItem.querySelector('.delete-feature').addEventListener('click', () => {
+                featureItem.remove();
+                updatePreview();
+            });
+            
+            updatePreview();
+        });
+        
+        // Add event listeners to existing feature buttons
+        document.querySelectorAll('.edit-feature').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const featureItem = this.closest('li');
+                editFeature(featureItem);
+            });
+        });
+        
+        document.querySelectorAll('.delete-feature').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const featureItem = this.closest('li');
+                featureItem.remove();
+                updatePreview();
+            });
+        });
+        
+        // Edit Feature Function
+        function editFeature(featureItem) {
+            const featureText = featureItem.querySelector('span').textContent;
+            const prioritySpan = featureItem.querySelector('.priority');
+            const priorityText = prioritySpan.textContent.toLowerCase();
+            
+            const newFeature = prompt('Edit feature:', featureText);
+            if (newFeature !== null) {
+                featureItem.querySelector('span').textContent = newFeature;
+            }
+            
+            const newPriority = prompt('Edit priority (high, medium, low):', priorityText);
+            if (newPriority && ['high', 'medium', 'low'].includes(newPriority.toLowerCase())) {
+                prioritySpan.className = `priority priority-${newPriority}`;
+                prioritySpan.textContent = newPriority.charAt(0).toUpperCase() + newPriority.slice(1);
+            }
+            
+            updatePreview();
+        }
+        
+        // Add Milestone Functionality
+        addMilestoneBtn.addEventListener('click', () => {
+            const newMilestoneInput = document.getElementById('newMilestone');
+            
+            if (newMilestoneInput.value.trim() === '') {
+                alert('Please enter a milestone title');
+                return;
+            }
+            
+            const milestoneCount = milestonesList.children.length + 1;
+            const startWeek = (milestoneCount - 1) * 8 + 1;
+            const endWeek = startWeek + 7;
+            
+            const milestoneItem = document.createElement('div');
+            milestoneItem.className = 'milestone';
+            milestoneItem.innerHTML = `
+                <div class="milestone-info">
+                    <div class="milestone-title">${newMilestoneInput.value}</div>
+                    <div class="milestone-dates">Week ${startWeek}-${endWeek}: Description for this milestone</div>
+                </div>
+            `;
+            
+            milestonesList.appendChild(milestoneItem);
+            newMilestoneInput.value = '';
+            updatePreview();
+        });
+        
+        // Update Preview Function
+        function updatePreview() {
+            // Project Info
+            document.getElementById('previewProjectName').textContent = 
+                document.getElementById('projectName').value || 'Not specified';
+            
+            document.getElementById('previewClientName').textContent = 
+                document.getElementById('clientName').value || 'Not specified';
+            
+            document.getElementById('previewManager').textContent = 
+                document.getElementById('projectManager').value || 'Not specified';
+            
+            document.getElementById('previewDescription').textContent = 
+                document.getElementById('projectDescription').value || 'Not specified';
+            
+            // Platform Type
+            const selectedPlatform = document.querySelector('.platform-type.selected');
+            document.getElementById('previewPlatformType').textContent = 
+                selectedPlatform ? selectedPlatform.querySelector('div').textContent : 'Not specified';
+            
+            // Tech Stack
+            document.getElementById('previewTechStack').textContent = 
+                document.getElementById('techStack').value || 'Not specified';
+            
+            // Timeline
+            document.getElementById('previewTimeline').textContent = 
+                `${document.getElementById('timeline').value || '0'} months`;
+            
+            // Team Size
+            document.getElementById('previewTeamSize').textContent = 
+                `${document.getElementById('teamSize').value || '0'} developers`;
+            
+            // Budget
+            document.getElementById('previewBudget').textContent = 
+                document.getElementById('budgetRange').value || 'Not specified';
+            
+            // Features
+            const featuresPreview = document.getElementById('previewFeatures');
+            featuresPreview.innerHTML = '';
+            
+            document.querySelectorAll('#featureList li').forEach(item => {
+                const featureText = item.querySelector('span').textContent;
+                const priorityText = item.querySelector('.priority').textContent;
+                const li = document.createElement('li');
+                li.textContent = `${featureText} (${priorityText} Priority)`;
+                featuresPreview.appendChild(li);
+            });
+            
+            // Milestones
+            const milestonesPreview = document.getElementById('previewMilestones');
+            milestonesPreview.innerHTML = '';
+            
+            document.querySelectorAll('#milestonesList .milestone').forEach((item, index) => {
+                const milestoneTitle = item.querySelector('.milestone-title').textContent;
+                const milestoneDates = item.querySelector('.milestone-dates').textContent;
+                const li = document.createElement('li');
+                li.textContent = `${milestoneTitle} (${milestoneDates.split(':')[0]})`;
+                milestonesPreview.appendChild(li);
+            });
+        }
+        
+        // Save Draft Functionality
+        saveDraftBtn.addEventListener('click', () => {
+            const projectName = document.getElementById('projectName').value || 'Unnamed Project';
+            alert(`Draft saved for "${projectName}". In a real application, this would save to a database.`);
+        });
+        
+        // Preview Button
+        previewBtn.addEventListener('click', updatePreview);
+        
+        // Export Button
+        exportBtn.addEventListener('click', () => {
+            alert('In a real application, this would generate and download a PDF version of the Scope of Work document.');
+        });
+        
+        // Generate SOW Document
+        generateBtn.addEventListener('click', () => {
+            // Gather all data
+            const projectData = {
+                projectName: document.getElementById('projectName').value,
+                clientName: document.getElementById('clientName').value,
+                projectManager: document.getElementById('projectManager').value,
+                projectDescription: document.getElementById('projectDescription').value,
+                platformType: document.querySelector('.platform-type.selected div').textContent,
+                techStack: document.getElementById('techStack').value,
+                teamSize: document.getElementById('teamSize').value,
+                budgetRange: document.getElementById('budgetRange').value,
+                timeline: document.getElementById('timeline').value,
+                features: Array.from(document.querySelectorAll('#featureList li')).map(item => ({
+                    name: item.querySelector('span').textContent,
+                    priority: item.querySelector('.priority').textContent
+                })),
+                milestones: Array.from(document.querySelectorAll('#milestonesList .milestone')).map(item => ({
+                    title: item.querySelector('.milestone-title').textContent,
+                    dates: item.querySelector('.milestone-dates').textContent
+                }))
+            };
+            
+            // Display success message with summary
+            const featureCount = projectData.features.length;
+            const milestoneCount = projectData.milestones.length;
+            
+            alert(`Scope of Work document generated successfully!\n\nProject: ${projectData.projectName}\nFeatures: ${featureCount}\nMilestones: ${milestoneCount}\nTimeline: ${projectData.timeline} months\n\nThis document is now ready to present to developers for accurate cost and time estimates.`);
+            
+            // In a real application, this would generate a detailed document
+            console.log('Generated SOW Data:', projectData);
+        });
+        
+        // Initialize preview on page load
+        document.addEventListener('DOMContentLoaded', updatePreview);
+        
+        // Update preview when any input changes
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('input', updatePreview);
+            element.addEventListener('change', updatePreview);
+        });
+    </script>
+</body>
+</html>
